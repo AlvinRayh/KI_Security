@@ -41,9 +41,8 @@ Ikuti langkah-langkah ini untuk menjalankan proyek secara lokal.
 PORT=3001
 
 # Frontend
-* npx create-react-app frontend
 * cd frontend
-* npm install axios
+* npm install
 
 ### 1. Clone Repositori
 
