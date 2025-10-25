@@ -3,6 +3,8 @@ const cors = require("cors");
 const crypto = require("crypto"); // Ini adalah pustaka kriptografi Anda!
 const { Pool } = require("pg"); // Ini adalah driver database Anda
 
+require("dotenv").config();
+
 const app = express();
 const port = process.env.PORT || 3001; // Port untuk backend
 
@@ -13,11 +15,11 @@ app.use(express.urlencoded({ extended: true })); // Mem-parsing form data
 
 // --- Koneksi Database ---
 const pool = new Pool({
-  user: "secure_user", // Ganti dengan user Anda
-  host: "localhost",
-  database: "secure_file_db", // Ganti dengan database Anda
-  password: "password_anda_yang_kuat", // Ganti dengan password Anda
-  port: 5432, // Port default Postgres
+  user: process.env.DB_USER, // Membaca dari .env
+  host: process.env.DB_HOST, // Membaca dari .env
+  database: process.env.DB_DATABASE, // Membaca dari .env
+  password: process.env.DB_PASSWORD, // Membaca dari .env
+  port: process.env.DB_PORT, // Membaca dari .env
 });
 
 pool.connect((err, client, release) => {
