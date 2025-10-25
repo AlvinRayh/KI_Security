@@ -13,23 +13,15 @@ app.use(cors()); // Mengizinkan request dari frontend React Anda
 app.use(express.json()); // Mem-parsing body JSON
 app.use(express.urlencoded({ extended: true })); // Mem-parsing form data
 
-// --- Koneksi Database ---
-const pool = new Pool({
-  user: process.env.DB_USER, // Membaca dari .env
-  host: process.env.DB_HOST, // Membaca dari .env
-  database: process.env.DB_DATABASE, // Membaca dari .env
-  password: process.env.DB_PASSWORD, // Membaca dari .env
-  port: process.env.DB_PORT, // Membaca dari .env
-});
-
-pool.connect((err, client, release) => {
-  if (err) {
-    return console.error("Error acquiring client", err.stack);
-  }
-  console.log("Successfully connected to PostgreSQL database!");
-  release();
-});
-
+const db = require('./models');
+db.sequelize.authenticate()
+    .then(() => {
+        console.log("PostgreSQL connected successfully using Sequelize.");
+    })
+    .catch(err => {
+        // Jika Anda menjalankan server (npm start), apakah Anda melihat error di console?
+        console.error("Gagal terhubung ke PostgreSQL. Periksa kredensial Anda:", err);
+    });
 // --- Routes/Endpoint Awal ---
 app.get("/api", (req, res) => {
   res.json({ message: "Selamat datang di Secure File Exchange API!" });
