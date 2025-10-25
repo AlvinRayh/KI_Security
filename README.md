@@ -25,11 +25,11 @@ Pastikan perangkat Anda telah terinstal perangkat lunak berikut:
 
 Ikuti langkah-langkah ini untuk menjalankan proyek secara lokal.
 
-Backend
-`cd backend`
-`npm install`
+# Backend
+* cd backend
+* npm install
+* Buat .env
 
-Buat .env
 # Konfigurasi Database PostgreSQL
 DB_USER=secure_user
 DB_HOST=localhost
@@ -40,9 +40,10 @@ DB_PORT=5432
 # Port untuk server backend
 PORT=3001
 
-Frontend
-`cd frontend`
-`npm install`
+# Frontend
+* npx create-react-app frontend
+* cd frontend
+* npm install axios
 
 ### 1. Clone Repositori
 
