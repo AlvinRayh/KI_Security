@@ -31,19 +31,18 @@ Ikuti langkah-langkah ini untuk menjalankan proyek secara lokal.
 * Buat .env
 
 # Konfigurasi Database PostgreSQL
-* DB_USER=secure_user
-* DB_HOST=localhost
-* DB_DATABASE=secure_file_db
-* DB_PASSWORD=password_anda_yang_kuat
-* DB_PORT=5432
+DB_USER=secure_user
+DB_HOST=localhost
+DB_DATABASE=secure_file_db
+DB_PASSWORD=password_anda_yang_kuat
+DB_PORT=5432
 
 # Port untuk server backend
 PORT=3001
 
 # Frontend
-* npx create-react-app frontend
 * cd frontend
-* npm install axios
+* npm install
 
 ### 1. Clone Repositori
 
