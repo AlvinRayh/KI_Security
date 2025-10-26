@@ -1,35 +1,58 @@
+// backend/index.js
+
 const express = require("express");
 const cors = require("cors");
-const crypto = require("crypto"); // Ini adalah pustaka kriptografi Anda!
-const { Pool } = require("pg"); // Ini adalah driver database Anda
 
 require("dotenv").config();
 
-const app = express();
-const port = process.env.PORT || 3001; // Port untuk backend
-
-// --- Middleware ---
-app.use(cors()); // Mengizinkan request dari frontend React Anda
-app.use(express.json()); // Mem-parsing body JSON
-app.use(express.urlencoded({ extended: true })); // Mem-parsing form data
-
 const db = require('./models');
+
+const authRoutes = require('./routes/authRoutes');
+const authMiddleware = require('./middleware/authMiddleware');
+
+const app = express();
+const port = process.env.PORT || 3001; 
+
+app.use(cors()); 
+app.use(express.json()); // Untuk parsing body JSON (penting untuk login/register)
+app.use(express.urlencoded({ extended: true })); 
+
+// --- Pengecekan Koneksi Database dengan Sequelize ---
 db.sequelize.authenticate()
     .then(() => {
         console.log("PostgreSQL connected successfully using Sequelize.");
+        // Opsi: Jalankan migrasi jika belum ada tabel. Namun, sebaiknya jalankan CLI terpisah.
+        // db.sequelize.sync({ alter: true }); // TIDAK disarankan untuk fase ini
     })
     .catch(err => {
-        // Jika Anda menjalankan server (npm start), apakah Anda melihat error di console?
         console.error("Gagal terhubung ke PostgreSQL. Periksa kredensial Anda:", err);
     });
-// --- Routes/Endpoint Awal ---
+
+// --- Rute API Utama ---
+
+// Rute untuk Otentikasi (Register dan Login)
+app.use('/api/auth', authRoutes);
+
+// Rute Default
 app.get("/api", (req, res) => {
-  res.json({ message: "Selamat datang di Secure File Exchange API!" });
+    res.json({ message: "Selamat datang di Secure File Exchange API!" });
 });
 
-// TODO: Tambahkan endpoint untuk register, login, upload, download, dll. di sini
+// Rute yang DILINDUNGI (Protected Route)
+// Middleware authMiddleware akan berjalan di sini untuk memverifikasi JWT
+app.get('/api/protected/status', authMiddleware, (req, res) => {
+    res.json({ 
+        message: 'Akses ke sumber daya dilindungi terverifikasi.',
+        data: {
+            Username: req.user.Username,
+            User_ID: req.user.User_ID,
+            isAdmin: req.user.isAdmin
+        }
+    });
+});
+
 
 // --- Menjalankan Server ---
 app.listen(port, () => {
-  console.log(`Backend server running on http://localhost:${port}`);
+    console.log(`Backend server running on http://localhost:${port}`);
 });
